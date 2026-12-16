@@ -18,7 +18,7 @@ The skills here are only useful while they match what real slaves do. The source
 ## Steps
 
 1. Message types and fields: compare each `type` and field named in `skills/*/SKILL.md` with `../libs/src/api/message.rs` (`to_json` and `from_json`) and `../libs/src/api/hello.rs`.
-2. Handshake constants: exporter label (`EXPORTER_LABEL` in `../libs/src/pq/tls.rs`), token prefix and length (`../libs/src/api/token.rs`), protocol version (`VERSION` in `../libs/src/api/mod.rs`).
+2. Handshake: what each side signs (`slave_hello` and `welcomed` in `../libs/src/api/hello.rs`), token prefix and length and the default path `DEFAULT_PATH` (`../libs/src/api/token.rs`), protocol version (`VERSION` in `../libs/src/api/mod.rs`), certificate check (`client_config` in `../libs/src/pq/tls.rs`).
 3. Timings and limits: status interval (`../slave/src/master/session.rs`), retry schedule (`../libs/src/api/retry.rs`), kept messages and the answer timeout (`../slave/src/work/`).
 4. Keys: field names in `for_slave` and `from_master` (`../libs/src/forge/slave_keys.rs`).
 5. Fix every mismatch in the skill, and in `wiki/reference/skills.md` if a message moved between skills.

@@ -39,7 +39,7 @@ server                                   slave
   - `custom`: a list of custom model providers, each `{"name","base_url","format","auth_header","auth_prefix","path","headers","models","api_key"}`.
   - Anything else is ignored. The slave holds the keys only while this prompt runs and masks them in everything it prints.
 
-Send keys only over the authenticated connection, never in a join URL, and only the ones the prompt needs: each key you send is usable by that slave's agent for the length of the prompt.
+Send keys only over the authenticated connection, never in a join token, and only the ones the prompt needs: each key you send is usable by that slave's agent for the length of the prompt.
 
 ## What comes back
 

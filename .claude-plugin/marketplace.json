@@ -7,7 +7,7 @@
     {
       "name": "lxagents-slave-api",
       "source": "./",
-      "description": "Build a server that takes LXAgents slaves: the join URL, post-quantum TLS, the signed hello, sending tasks, answering questions, reading status and the live console."
+      "description": "Build a server that takes LXAgents slaves: join tokens, post-quantum TLS, the challenge and signed hello, sending tasks, answering questions, reading status and the live console."
     }
   ]
 }

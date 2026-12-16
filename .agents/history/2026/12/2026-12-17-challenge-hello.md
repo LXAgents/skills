@@ -30,3 +30,8 @@ Decided with the owner: version 0.2.0; plugin stays without a license field. Dep
 ### Task 1 — plan/challenge-hello
 
 Record and open-work item written.
+
+### Task 2 — docs/connect
+
+- `skills/slave-api-connect/SKILL.md` rewritten for version 2: named tokens and deleting them, `MASTER_URL` and `MASTER_AUTH_TOKEN`, TLS with a public CA certificate, proxies that end HTTPS, the challenge, hello and welcome (`N || K || "master"`), checks.
+- Overview, install guide, skills reference, plugin and marketplace descriptions, `AGENTS.md`, and the `check-against-api` steps follow. Checked against libs 0.2.0: every `"type"` the skills name exists in `api`; `VERSION` 2, `DEFAULT_PATH` `/api/slave`, hello timeout 30 s in master.
