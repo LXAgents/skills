@@ -16,4 +16,4 @@ Give your agent a skill's `SKILL.md` to read as its instructions. Do them in ord
 
 ## Check it works
 
-Ask your agent: "How does an LXAgents slave prove it owns its join token?" With the skills installed it explains the hello: an ML-DSA-65 signature over the TLS exporter bytes followed by `slave`, and the SHA3-256 of the join secret.
+Ask your agent: "How does an LXAgents slave prove it owns its join token?" With the skills installed it explains the hello: an ML-DSA-65 signature over the server's challenge nonce followed by `slave`, and the SHA3-256 of the join secret.

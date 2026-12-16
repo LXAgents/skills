@@ -2,7 +2,7 @@
 
 | Skill | Messages it covers |
 |---|---|
-| `slave-api-connect` | `hello`, `welcome`, `refused`; the join URL and token; TLS exporter label `lxagents slave api v1` |
+| `slave-api-connect` | `challenge`, `hello`, `welcome`, `refused` (version 2); the join token and the slave's `MASTER_URL` and `MASTER_AUTH_TOKEN` |
 | `slave-api-work` | `task`, `message`, `close`, `answer` (to the slave); `started`, `report`, `failed`, `tell`, `ask`, `closed` (from the slave) |
 | `slave-api-status` | `status`, `ping`, `pong` |
 | `slave-api-console` | `console` |
