@@ -44,3 +44,7 @@ Decided with the owner: decision 8 of the servers plan (version 0.1.0); the repo
 ### Task 4 — feat/work
 
 - `slave-api-work`, checked against `libs` `api::message`, `forge::slave_keys` and the slave's `work` module: ask ids are `{prompt id}.{n}`; a message to an unknown task comes back as a `tell`; kept messages are sent first after a rejoin.
+
+### Task 5 — feat/status
+
+- `slave-api-status` and `slave-api-console`, checked against `libs` `work::Load`, `platform::console` (lines masked before the tap) and the slave's session (first status on join, then every 60 s).
