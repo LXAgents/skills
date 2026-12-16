@@ -53,23 +53,6 @@ If neither a status nor a pong arrives, close the connection. The slave joins ag
 - A `null` memory or disk value shows as unknown.
 - A ping gets a pong.
 
-## Prompt for your agent
-
-```text
-My server accepts LXAgents slaves over a WebSocket (one JSON object per text frame). Add slave
-status, following the LXAgents slave API:
-
-- The slave sends {"type":"status","load":{"cpus","memory_free","memory_total","disk_free",
-  "running","open"},"tasks":[{"task","running_seconds"}]} right after joining and every 60 s.
-  Memory and disk are bytes or null (unknown). running_seconds is null for an idle task.
-- Keep only the latest status per slave. Show each slave as available while its connection is
-  open, with its CPUs, free memory and disk, and running/open task counts.
-- When choosing a slave for new work, prefer fewer running tasks per CPU and enough free memory.
-- Send {"type":"ping"} if no status arrived for 2 minutes; the slave answers {"type":"pong"}.
-  Close the connection if nothing comes back; the slave rejoins by itself.
-- Ignore message types I do not know.
-```
-
 ## Related skills
 
 - `slave-api-connect`: how the slave joins.

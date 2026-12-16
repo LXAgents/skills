@@ -13,7 +13,7 @@ Goal: another developer's agent can build its own server that takes LXAgents sla
 Objective:
 
 - A skill plugin laid out like the shared-instruction plugin: `.claude-plugin/plugin.json` (the only version), `.claude-plugin/marketplace.json`, `skills/{skill-name}/SKILL.md`, `README.md`, `wiki/`.
-- One skill per part of the slave API: connect (join URL, TLS, WebSocket, hello and welcome), work (tasks, reports, questions, closing), status (load, ping), console. Each has a prompt in a code block that a developer can copy into their own agent.
+- One skill per part of the slave API: connect (join URL, TLS, WebSocket, hello and welcome), work (tasks, reports, questions, closing), status (load, ping), console. Each skill is the agent's instructions; no prompt to copy (owner's change at the release).
 - No code. Facts come from the slave's public API page and `libs`.
 - Written to `SKILL-CREATOR.md`. Test cases follow once the owner provides `references/schemas.md`.
 
@@ -52,3 +52,9 @@ Decided with the owner: decision 8 of the servers plan (version 0.1.0); the repo
 ### Task 6 — docs/wiki
 
 - `README.md` and wiki pages: overview, install (as a plugin, as plain skills, or by copying the prompts), the skills and the API version. No product names of any particular agent.
+
+### Task 7 — release/0.1.0
+
+- Version 0.1.0 in `plugin.json` (decision 8 of the servers plan). Changelog in `wiki/logs/0/1/0/CHANGELOG.md`. Repository skills: check against the API, maintain agent docs.
+- Test cases are not in this release: they wait for `references/schemas.md` from the owner (known issue).
+- Owner's change at the release: removed the "Prompt for your agent" copy box from every skill. The skill itself instructs the agent, so the box only repeated it.

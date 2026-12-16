@@ -89,30 +89,6 @@ Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`, nev
 - Restart your server while a long prompt runs: after the slave joins again, its `report` arrives.
 - No key appears in your logs, your database, or any page.
 
-## Prompt for your agent
-
-Copy this into your own coding agent once the handshake works:
-
-```text
-My server already accepts LXAgents slaves over a WebSocket (one JSON object per text frame).
-Add sending work to a slave and handling its replies, following the LXAgents slave API:
-
-- Send {"type":"task","id":<unique prompt id>,"prompt":<text>,"task":<optional open task id>,
-  "model":<optional "{platform}/{model}">,"keys":{"github","gitlab","models":{provider:key},
-  "custom":[...]}}. Include only the keys this prompt needs. Never log keys.
-- Track each prompt id per slave (not per connection) until one "report" {id,task,text} or
-  "failed" {id,error} arrives. "started" {id,task,model} tells me which task runs it; keep the
-  task id so later prompts can continue it with "task".
-- "tell" {task,message}: show message to the user; no reply.
-- "ask" {id,task,question}: show the question to a person and send {"type":"answer","id","yes"}.
-  Unanswered after 10 minutes or on disconnect, the slave treats it as no.
-- "message" {task,text} steers a running task; "close" {task} ends it and the slave replies
-  "closed" {task, text or error}.
-- After a reconnect the slave first sends the report, failed, tell and closed messages it kept;
-  match them to pending prompts by id.
-- Ignore message types I do not know.
-```
-
 ## Related skills
 
 - `slave-api-connect`: how the slave joins.

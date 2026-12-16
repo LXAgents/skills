@@ -37,7 +37,7 @@ Current state: [project-status](.agents/state/project-status.md). In-flight work
 - `.gitignore` — ignores `.agents/plans/`, `.env*`, skill test workspaces (`*-workspace/`).
 - `.gitattributes` — every text file checks out with LF.
 - `README.md` — short human summary and the skills table, linking into `wiki/`.
-- `wiki/` — human docs: `information/overview.md`, `guides/install.md`, `reference/skills.md` (skills, messages, API version).
+- `wiki/` — human docs: `information/overview.md`, `guides/install.md`, `reference/skills.md` (skills, messages, API version); release notes in `logs/{major}/{minor}/{patch}/CHANGELOG.md`.
 - `.agents/` — agent docs, state, history, decisions.
 
 ## Agent Docs
@@ -45,6 +45,7 @@ Current state: [project-status](.agents/state/project-status.md). In-flight work
 - State: [project-status](.agents/state/project-status.md), [open-work](.agents/state/open-work.md), [known-issues](.agents/state/known-issues.md)
 - History: [history-index](.agents/history/history-index.md)
 - Decisions: [decisions-index](.agents/decisions/decisions-index.md)
+- Skills: [Check Against the API](.agents/skills/check-against-api/SKILL.md) — before a release, and after the slave API changes in `libs` or `slave`. [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md) — after adding, renaming or changing a skill or the plugin files.
 
 ## Rules
 

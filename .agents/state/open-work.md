@@ -9,4 +9,4 @@ updated: 2026-12-17
 
 ## In flight
 
-- [[2026-12-17-slave-api-skills]] — skills for the public slave API: connect, work, status, console; release 0.1.0.
+None.

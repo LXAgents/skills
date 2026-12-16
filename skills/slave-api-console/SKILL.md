@@ -35,21 +35,6 @@ Let people watch a slave work. This assumes the slave already joined (see `slave
 - The scrollback stops growing at its limit.
 - No key value ever appears in a line (send a task with a test key and search the scrollback for it).
 
-## Prompt for your agent
-
-```text
-My server accepts LXAgents slaves over a WebSocket (one JSON object per text frame). Add a live
-console for each slave, following the LXAgents slave API:
-
-- The slave sends {"type":"console","line":<text>} for everything it prints. Secrets are already
-  masked. A line may contain newlines; there is no task field.
-- Keep the last 1000 lines per slave in memory.
-- Add a page per slave, behind my login, that shows the kept lines and then new ones live (server-
-  sent events or a WebSocket), in a monospace view that stays at the bottom unless scrolled up.
-- Treat lines as untrusted: insert them as text, never as HTML.
-- Ignore message types I do not know.
-```
-
 ## Related skills
 
 - `slave-api-connect`: how the slave joins.
