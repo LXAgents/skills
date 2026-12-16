@@ -9,4 +9,4 @@ updated: 2026-12-17
 
 ## In flight
 
-None.
+- [[2026-12-17-challenge-hello]] — connect skill for slave API version 2; release 0.2.0.

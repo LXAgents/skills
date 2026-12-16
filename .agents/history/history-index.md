@@ -7,5 +7,6 @@ updated: 2026-12-17
 
 # History Index
 
+- 2026-12-17 — [[2026-12-17-challenge-hello]]: the connect skill for slave API version 2; release 0.2.0.
 - 2026-12-17 — [[2026-12-17-slave-api-skills]]: skills for the public slave API; release 0.1.0.
 - 2026-12-16 — Repository baseline: one commit, `f296562 Initial commit`.
