@@ -32,3 +32,7 @@ Decided with the owner: decision 8 of the servers plan (version 0.1.0); the repo
 | 7 | Release 0.1.0 | `release/0.1.0` | |
 
 ## Progress
+
+### Task 2 — feat/plugin
+
+- Plugin `lxagents-slave-api` in marketplace `lxagents-skills`, version 0.0.0 until the release. No `license` field: the repository has no license, and choosing one is the owner's call.
