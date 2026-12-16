@@ -21,9 +21,9 @@ Decided with the owner: version 0.2.0; plugin stays without a license field. Dep
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Task record | `plan/challenge-hello` | |
-| 2 | Connect skill v2 | `docs/connect` | |
-| 3 | Release 0.2.0 | `release/0.2.0` | |
+| 1 | Task record | `plan/challenge-hello` | #8 |
+| 2 | Connect skill v2 | `docs/connect` | #9 |
+| 3 | Release 0.2.0 | `release/0.2.0` | #10 |
 
 ## Progress
 
@@ -35,3 +35,7 @@ Record and open-work item written.
 
 - `skills/slave-api-connect/SKILL.md` rewritten for version 2: named tokens and deleting them, `MASTER_URL` and `MASTER_AUTH_TOKEN`, TLS with a public CA certificate, proxies that end HTTPS, the challenge, hello and welcome (`N || K || "master"`), checks.
 - Overview, install guide, skills reference, plugin and marketplace descriptions, `AGENTS.md`, and the `check-against-api` steps follow. Checked against libs 0.2.0: every `"type"` the skills name exists in `api`; `VERSION` 2, `DEFAULT_PATH` `/api/slave`, hello timeout 30 s in master.
+
+### Task 3 — release/0.2.0
+
+- `plugin.json` version 0.2.0, changelog `wiki/logs/0/2/0/CHANGELOG.md`. Open-work item removed; project status updated. GitHub release `v0.2.0` after the merge.
