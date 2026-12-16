@@ -31,6 +31,7 @@ Current state: [project-status](.agents/state/project-status.md). In-flight work
 - `.claude-plugin/marketplace.json` — the marketplace `lxagents-skills` listing this plugin from `./`.
 - `skills/{skill-name}/SKILL.md` — one skill per part of the slave API:
   - `slave-api-connect` — join URLs, the server key, TLS with X25519MLKEM768, the WebSocket, hello and welcome.
+  - `slave-api-work` — task, started, report, failed, tell, ask and answer, message, close and closed; keys per prompt; reconnects.
 - `.gitignore` — ignores `.agents/plans/`, `.env*`, skill test workspaces (`*-workspace/`).
 - `.gitattributes` — every text file checks out with LF.
 - `README.md` — placeholder from the initial commit; replaced by the human summary in this plan.
