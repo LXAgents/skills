@@ -36,3 +36,7 @@ Decided with the owner: decision 8 of the servers plan (version 0.1.0); the repo
 ### Task 2 — feat/plugin
 
 - Plugin `lxagents-slave-api` in marketplace `lxagents-skills`, version 0.0.0 until the release. No `license` field: the repository has no license, and choosing one is the owner's call.
+
+### Task 3 — feat/connect
+
+- `slave-api-connect`, checked against `libs` `api::hello`, `api::token` and `pq`: pure ML-DSA-65 (empty context), 1952-byte keys, padded base64, exporter label `lxagents slave api v1`, `lxs1` plus 128 hex digits.
