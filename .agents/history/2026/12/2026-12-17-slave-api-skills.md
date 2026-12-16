@@ -48,3 +48,7 @@ Decided with the owner: decision 8 of the servers plan (version 0.1.0); the repo
 ### Task 5 — feat/status
 
 - `slave-api-status` and `slave-api-console`, checked against `libs` `work::Load`, `platform::console` (lines masked before the tap) and the slave's session (first status on join, then every 60 s).
+
+### Task 6 — docs/wiki
+
+- `README.md` and wiki pages: overview, install (as a plugin, as plain skills, or by copying the prompts), the skills and the API version. No product names of any particular agent.

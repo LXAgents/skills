@@ -36,7 +36,8 @@ Current state: [project-status](.agents/state/project-status.md). In-flight work
   - `slave-api-console` — console lines, scrollback, showing them safely.
 - `.gitignore` — ignores `.agents/plans/`, `.env*`, skill test workspaces (`*-workspace/`).
 - `.gitattributes` — every text file checks out with LF.
-- `README.md` — placeholder from the initial commit; replaced by the human summary in this plan.
+- `README.md` — short human summary and the skills table, linking into `wiki/`.
+- `wiki/` — human docs: `information/overview.md`, `guides/install.md`, `reference/skills.md` (skills, messages, API version).
 - `.agents/` — agent docs, state, history, decisions.
 
 ## Agent Docs
