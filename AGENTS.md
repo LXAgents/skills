@@ -1,0 +1,48 @@
+# Agent Entry File
+
+LXAgents skills: a skill plugin that teaches a developer's agent to build a server that takes LXAgents slaves over the public slave API. Documentation only, no code. Written for AI agents, not human readers; human docs are `README.md` and `wiki/`.
+
+## Workspace (strict)
+
+This repository works only together with the five other LXAgents repositories. Before any task, all six must be cloned as sibling folders of this one:
+
+| Folder | Repository |
+|---|---|
+| `libs` | https://gitlab.com/LXAgents/libs (private) |
+| `cli` | https://gitlab.com/LXAgents/cli (private) |
+| `prompts` | https://github.com/LXAgents/prompts (public) |
+| `master` | https://gitlab.com/LXAgents/master (private) |
+| `slave` | https://gitlab.com/LXAgents/slave (private) |
+| `skills` | https://github.com/LXAgents/skills (public) |
+
+1. From this repository's root, list what is missing: `for r in libs cli prompts master slave skills; do test -d ../$r/.git || echo "$r"; done`
+2. Clone each missing one next to this repository: `git clone {Repository URL}.git ../{Folder}`. The private repositories need git credentials for gitlab.com, such as a credential helper that reads `GITLAB_API_KEY`. Never put a token in the URL or on a command line.
+3. If any clone fails, stop: do no work in this repository, and tell the owner which repositories could not be cloned and the error git gave.
+
+This rule comes from the owner and has no exceptions.
+
+## Status
+
+Current state: [project-status](.agents/state/project-status.md). In-flight work: [open-work](.agents/state/open-work.md).
+
+## Repository Map
+
+- `.gitignore` — ignores `.agents/plans/`, `.env*`, skill test workspaces (`*-workspace/`).
+- `.gitattributes` — every text file checks out with LF.
+- `README.md` — placeholder from the initial commit; replaced by the human summary in this plan.
+- `.agents/` — agent docs, state, history, decisions.
+
+## Agent Docs
+
+- State: [project-status](.agents/state/project-status.md), [open-work](.agents/state/open-work.md), [known-issues](.agents/state/known-issues.md)
+- History: [history-index](.agents/history/history-index.md)
+- Decisions: [decisions-index](.agents/decisions/decisions-index.md)
+
+## Rules
+
+- No code: no scripts, no source files, no code samples beyond protocol messages (JSON), URLs and shell commands a developer types.
+- The slave API's source of truth is `../slave/wiki/reference/slave-api.md` and the `api` module of `../libs`. When they change, these skills change in the same release.
+- The version lives only in `.claude-plugin/plugin.json`. `SKILL.md` frontmatter has `name` and `description` only.
+- Skills follow `../SKILL-CREATOR.md` (the workspace root copy): pushy descriptions that say when to trigger, imperative instructions that explain why, `SKILL.md` under 500 lines.
+- Public repository: never write tokens, private repository contents beyond the public protocol, or the owner's personal details.
+- GitHub: work through `gh` and pull requests.

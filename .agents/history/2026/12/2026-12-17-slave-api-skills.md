@@ -1,0 +1,34 @@
+---
+name: Slave API Skills
+description: Task record for the skills plugin that teaches a developer's agent to build a server for LXAgents slaves - plugin files, one skill per part of the slave API (connect, work, status, console), human docs; release 0.1.0.
+tags: [agents/history]
+date: 2026-12-17
+updated: 2026-12-17
+---
+
+# Slave API Skills
+
+Goal: another developer's agent can build its own server that takes LXAgents slaves, by following these skills.
+
+Objective:
+
+- A skill plugin laid out like the shared-instruction plugin: `.claude-plugin/plugin.json` (the only version), `.claude-plugin/marketplace.json`, `skills/{skill-name}/SKILL.md`, `README.md`, `wiki/`.
+- One skill per part of the slave API: connect (join URL, TLS, WebSocket, hello and welcome), work (tasks, reports, questions, closing), status (load, ping), console. Each has a prompt in a code block that a developer can copy into their own agent.
+- No code. Facts come from the slave's public API page and `libs`.
+- Written to `SKILL-CREATOR.md`. Test cases follow once the owner provides `references/schemas.md`.
+
+Decided with the owner: decision 8 of the servers plan (version 0.1.0); the repository is on GitHub, worked through `gh` and pull requests.
+
+## Task list
+
+| # | Title | Branch | PR |
+|---|---|---|---|
+| 1 | Task record | `plan/skills` | |
+| 2 | Plugin files | `feat/plugin` | |
+| 3 | Connect skill | `feat/connect` | |
+| 4 | Work skill | `feat/work` | |
+| 5 | Status and console skills | `feat/status` | |
+| 6 | Human docs | `docs/wiki` | |
+| 7 | Release 0.1.0 | `release/0.1.0` | |
+
+## Progress
