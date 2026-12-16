@@ -40,3 +40,7 @@ Decided with the owner: decision 8 of the servers plan (version 0.1.0); the repo
 ### Task 3 — feat/connect
 
 - `slave-api-connect`, checked against `libs` `api::hello`, `api::token` and `pq`: pure ML-DSA-65 (empty context), 1952-byte keys, padded base64, exporter label `lxagents slave api v1`, `lxs1` plus 128 hex digits.
+
+### Task 4 — feat/work
+
+- `slave-api-work`, checked against `libs` `api::message`, `forge::slave_keys` and the slave's `work` module: ask ids are `{prompt id}.{n}`; a message to an unknown task comes back as a `tell`; kept messages are sent first after a rejoin.
