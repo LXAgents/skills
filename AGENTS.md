@@ -27,6 +27,9 @@ Current state: [project-status](.agents/state/project-status.md). In-flight work
 
 ## Repository Map
 
+- `.claude-plugin/plugin.json` — the plugin `lxagents-slave-api`; holds the only version.
+- `.claude-plugin/marketplace.json` — the marketplace `lxagents-skills` listing this plugin from `./`.
+- `skills/{skill-name}/SKILL.md` — one skill per part of the slave API.
 - `.gitignore` — ignores `.agents/plans/`, `.env*`, skill test workspaces (`*-workspace/`).
 - `.gitattributes` — every text file checks out with LF.
 - `README.md` — placeholder from the initial commit; replaced by the human summary in this plan.
