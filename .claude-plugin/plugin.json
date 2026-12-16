@@ -1,7 +1,7 @@
 {
   "name": "lxagents-slave-api",
   "displayName": "LXAgents Slave API",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Build a server that takes LXAgents slaves: the join URL, post-quantum TLS, the signed hello, sending tasks, answering questions, reading status and the live console.",
   "author": {
     "name": "LXAgents"

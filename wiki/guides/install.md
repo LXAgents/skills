@@ -12,7 +12,7 @@ If your agent reads skills from a folder, copy the folders under `skills/` into 
 
 ## Without skill support
 
-Open a skill's `SKILL.md`, copy the prompt from its **Prompt for your agent** section, and give it to any coding agent. Do them in order: connect, work, status, console.
+Give your agent a skill's `SKILL.md` to read as its instructions. Do them in order: connect, work, status, console.
 
 ## Check it works
 

@@ -102,34 +102,6 @@ The slave accepts the welcome only when `sig` verifies over `E || "master"` and 
 - The first slave, restarted, joins again with the same id.
 - A hello whose signature was made over a different `E` (replayed from another connection) is refused.
 
-## Prompt for your agent
-
-Copy this into your own coding agent to have it build the handshake in your server:
-
-```text
-Add an endpoint to my server that LXAgents slaves can join. Follow the LXAgents slave API:
-
-- Keep one ML-DSA-65 key pair for the server across restarts (store the 32-byte seed with
-  owner-only permissions). Use a reviewed library for ML-DSA-65 and SHA3-256.
-- Issue join URLs: wss://{host}:{port}{path}?join=lxs1{64 hex: SHA3-256 of my public key}{64 hex:
-  32 random bytes}. Store only SHA3-256 of the secret. Show each URL once.
-- Serve TLS 1.3 with the X25519MLKEM768 key exchange only; a self-signed certificate is fine.
-  After the handshake export 32 bytes of keying material, label "lxagents slave api v1", no
-  context; call it E. Keep E with the connection.
-- Accept a WebSocket upgrade on {path}. Every message is one JSON object in a text frame.
-- The first message is {"type":"hello","version":1,"key","sig","join","name"}. Refuse unless:
-  version is 1; sig (base64) verifies with key (base64, ML-DSA-65) over E || "slave";
-  SHA3-256(join secret) matches an issued token; the token is unused or bound to SHA3-256(key).
-  Bind the token to that key hash on first use.
-- Answer {"type":"welcome","version":1,"key":<my public key>,"sig":<sign(E || "master")>,
-  "slave":<stable id, e.g. first 12 hex of the key hash>} or {"type":"refused","reason"} and close.
-- If the same slave joins again, close its older connection.
-- Never put an API key or private key in a join URL. Never downgrade the key exchange.
-
-Test it with a real slave (MASTER_URL set to a URL from my server) and with a classical-only TLS
-client, which must fail.
-```
-
 ## Related skills
 
 - `slave-api-work`: send tasks and read reports, questions and results.

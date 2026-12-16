@@ -11,7 +11,7 @@ The repository is a skill plugin (`lxagents-slave-api`) with four skills:
 | [slave-api-status](skills/slave-api-status/SKILL.md) | The slave's load and open tasks; ping |
 | [slave-api-console](skills/slave-api-console/SKILL.md) | The slave's live console |
 
-Each skill ends with a prompt you can copy into your own agent. No code here.
+Each skill is written for the agent itself: install the plugin and ask your agent to build the server. No code here.
 
 - [What this is](wiki/information/overview.md)
 - [Install the skills](wiki/guides/install.md)
