@@ -7,7 +7,7 @@ description: Send work to a joined LXAgents slave and handle everything it sends
 
 Give a joined slave prompts and collect the results. This assumes the slave already joined your server (see `slave-api-connect`): you hold its WebSocket, and every message is one JSON object in a text frame.
 
-A slave runs each **task** with its own AI agent (a "brain"). A task stays open after it answers, so later prompts can continue the same conversation, until you close it.
+A slave has exactly one AI agent (its "brain"). Every prompt you send reaches it, and it remembers the earlier ones until you close it. `task` in the messages is that brain's id. Slaves before 0.3.0 opened a new brain for each prompt without `task`; always sending the id from the last `started` works with both.
 
 ## The exchange at a glance
 
@@ -19,7 +19,7 @@ server                                   slave
                                 ◀───────  ask {id:"p1.1", task:"t-1", question}
   answer {id:"p1.1", yes:true}  ───────▶
                                 ◀───────  report {id:"p1", task:"t-1", text}
-  task {id:"p2", task:"t-1", prompt} ──▶  (continues the same brain)
+  task {id:"p2", prompt}        ───────▶  (the same brain, after p1)
   close {task:"t-1"}            ───────▶
                                 ◀───────  closed {task:"t-1", text}
 ```
@@ -31,15 +31,15 @@ server                                   slave
 ```
 
 - `id`: your id for this prompt, unique for the connection's lifetime and beyond (reports can arrive after a reconnect). Every answer about this prompt carries it.
-- `task`: leave it out to start a new task with a new brain. Set it to a task id from an earlier `started` to continue that brain with its memory of earlier prompts.
-- `model`: optional, `{platform}/{model}` in lowercase. Without it the slave uses its default.
-- `keys`: the credentials for this one prompt. The slave keeps none of its own, so a prompt that needs a model, a repository or an API gets its keys here:
+- `task`: optional. It does not choose a brain, because there is only one; an unknown or old id is fine. To start with an empty memory, `close` first.
+- `model`: optional, `{platform}/{model}` in lowercase. It moves the brain to that model from this prompt on. Without it the brain keeps its model, at first the slave's default.
+- `keys`: the credentials for the work. The slave keeps none of its own, so a prompt that needs a model, a repository or an API gets its keys here:
   - `github`, `gitlab`: tokens as strings.
   - `models`: an object from provider name to key, for remote providers (for example `{"openrouter": "..."}`).
   - `custom`: a list of custom model providers, each `{"name","base_url","format","auth_header","auth_prefix","path","headers","models","api_key"}`.
-  - Anything else is ignored. The slave holds the keys only while this prompt runs and masks them in everything it prints.
+  - Anything else is ignored. The slave keeps the keys in memory until you close the brain, never on disk, and masks them in everything it prints.
 
-Send keys only over the authenticated connection, never in a join token, and only the ones the prompt needs: each key you send is usable by that slave's agent for the length of the prompt.
+Send keys only over the authenticated connection, never in a join token, and only the ones the prompt needs: each key you send is usable by that slave's agent until `close`. Because all prompts share one brain, send a slave work for one person or one trust level only, and close it before it works for another.
 
 ## What comes back
 
@@ -48,11 +48,11 @@ Send keys only over the authenticated connection, never in a join token, and onl
 | `started` | `id`, `task`, `model` | Remember `task` for this prompt. Show the person which model runs it. |
 | `tell` | `task`, `message` (object) | Something the brain wants the person to see while it works: progress, a finding, a question it cannot ask through `ask`. Show it; no reply is expected. |
 | `ask` | `id`, `task`, `question` | The brain wants approval before an action. Reply with `answer` (below). |
-| `report` | `id`, `task`, `text` | The final answer to prompt `id`. The task stays open. |
-| `failed` | `id`, `error` | Prompt `id` did not start (for example: unknown `task`, no usable model key) or did not finish. No `started` may have come before it. |
+| `report` | `id`, `task`, `text` | The final answer to prompt `id`. The brain stays open and remembers. |
+| `failed` | `id`, `error` | Prompt `id` did not start (for example: an unusable `model`, no usable model key) or did not finish. No `started` may have come before it. |
 | `closed` | `task`, `text` or `error` | The result of your `close`. |
 
-Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`, never on arrival order: two prompts in two tasks run at the same time and finish in any order.
+Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`. Prompts to one slave run one at a time in the order they arrive, and `started` comes when a prompt's turn has come, so a waiting prompt has no `started` yet. For work at the same time, use several slaves.
 
 ## Answering questions
 
@@ -64,15 +64,15 @@ Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`, nev
 - The brain is blocked until it gets an answer. With no answer in 10 minutes, or if the connection drops, the slave takes it as **no** and the brain carries on without the action.
 - Put the question in front of a person if a person is responsible for what the slave does. Answering `yes` automatically to everything turns off the slave's last safety check.
 
-## Steering and closing a task
+## Steering and closing
 
 ```json
 {"type":"message","task":"t-1","text":"Use the staging database, not production"}
 {"type":"close","task":"t-1"}
 ```
 
-- `message` reaches the running brain of `task` at its next step. If the task does not exist, the slave sends back a `tell` saying the message was not delivered.
-- `close` ends the brain once it is idle and frees its memory on the slave. The slave answers `closed` with the brain's closing text, or an `error`. Close tasks you no longer need; open tasks count against the slave's capacity (see `slave-api-status`).
+- `message` reaches the brain at its next step, while it works on a prompt. If the brain is idle or closed, the slave sends back a `tell` saying the message was not delivered; send a prompt instead.
+- `close` clears the brain: its conversation, the keys you sent, and the repository folders only it used. The slave answers `closed` with a text, or an `error` while prompts still run or wait. The next prompt starts a brain with an empty memory and a new `task` id. Close before unrelated work, so old work does not confuse the new one.
 
 ## When the connection drops
 
@@ -83,8 +83,9 @@ Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`, nev
 ## Check your server
 
 - A new prompt gets `started` and then one `report` or `failed` with the same `id`.
-- A prompt with `task` set to that task's id continues it: the brain remembers the first prompt.
-- A prompt with an unknown `task` gets `failed`.
+- A second prompt reaches the same brain, with or without `task`: it remembers the first prompt, and its `started` carries the same `task`.
+- Two prompts sent at once are answered in the order you sent them.
+- After `close`, the next prompt has a new `task` id and remembers nothing.
 - An `ask` left unanswered for 10 minutes ends as no; one answered `yes` lets the action happen.
 - Restart your server while a long prompt runs: after the slave joins again, its `report` arrives.
 - No key appears in your logs, your database, or any page.
@@ -92,5 +93,5 @@ Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`, nev
 ## Related skills
 
 - `slave-api-connect`: how the slave joins.
-- `slave-api-status`: which tasks are open and how busy the slave is.
+- `slave-api-status`: whether the brain is open and how busy the slave is.
 - `slave-api-console`: the slave's live console, useful to watch a task run.

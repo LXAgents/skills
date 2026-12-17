@@ -16,7 +16,7 @@ Let people watch a slave work. This assumes the slave already joined (see `slave
 - The slave sends one for everything it prints: its own start-up and connection messages, and what each task's brain prints while it works.
 - Secrets are already masked: keys the slave holds appear as their labels, never as values. Mask again anyway if your server adds anything to the line.
 - `line` can hold more than one line of text. Split on newlines if you show or count lines.
-- There is no task field: lines from several tasks running at once interleave. Use the task ids that appear in the text, or the timing of `started` and `report` (see `slave-api-work`), to relate a line to a task.
+- There is no task field: the slave works on one prompt at a time, so a line belongs to the prompt running then. Use the timing of `started` and `report` (see `slave-api-work`) to relate it.
 - Lines are not kept while the slave is disconnected. After it joins again you see only what it prints from then on.
 
 ## Showing it
