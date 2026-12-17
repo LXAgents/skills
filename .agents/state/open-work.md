@@ -9,4 +9,4 @@ updated: 2026-12-17
 
 ## In flight
 
-None.
+- Skills for slaves with one brain: [[2026-12-17-one-brain]].
