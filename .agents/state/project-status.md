@@ -7,5 +7,5 @@ updated: 2026-12-17
 
 # Project Status
 
-- Release 0.2.0 ([[2026-12-17-challenge-hello]]): plugin `lxagents-slave-api` with four skills for slave API version 2: connect, work, status, console.
+- Release 0.3.0 ([[2026-12-17-one-brain]]): plugin `lxagents-slave-api` with four skills for slave API version 2: connect, work, status, console. They describe slaves with one brain (slave 0.3.0) and say what earlier slaves do differently.
 - Agents work here only when all six LXAgents repositories are cloned side by side (see `AGENTS.md`).
