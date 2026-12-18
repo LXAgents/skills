@@ -1,6 +1,6 @@
 ---
 name: slave-api-work
-description: Send work to a joined LXAgents slave and handle everything it sends back - task messages with per-prompt keys, started, report, failed, tell, ask and answer, message, close and closed, and what to do when the connection drops mid-task. Use this skill whenever someone's server, bot, scheduler or agent needs to give an LXAgents slave a prompt, continue or close a slave task, approve or deny what a slave's agent wants to do, pass GitHub, GitLab or model keys to a slave, or match slave reports to the prompts that caused them, even if they only say "run this on a slave" or "dispatch to a worker".
+description: Send work to a joined LXAgents slave and handle everything it sends back - task messages with per-prompt keys, started, report, failed, tell, ask and answer, query and reply, message, close and closed, and what to do when the connection drops mid-task. Use this skill whenever someone's server, bot, scheduler or agent needs to give an LXAgents slave a prompt, continue or close a slave task, approve or deny what a slave's agent wants to do, answer a slave's question about another repository, pass GitHub, GitLab or model keys to a slave, or match slave reports to the prompts that caused them, even if they only say "run this on a slave" or "dispatch to a worker".
 ---
 
 # Slave API: work
@@ -18,6 +18,8 @@ server                                   slave
                                 ◀───────  tell {task:"t-1", message}      (any number)
                                 ◀───────  ask {id:"p1.1", task:"t-1", question}
   answer {id:"p1.1", yes:true}  ───────▶
+                                ◀───────  query {id:"p1.q1", task:"t-1", repo, question}
+  reply {id:"p1.q1", text}      ───────▶
                                 ◀───────  report {id:"p1", task:"t-1", text}
   task {id:"p2", prompt}        ───────▶  (the same brain, after p1)
   close {task:"t-1"}            ───────▶
@@ -49,6 +51,7 @@ Send keys only over the authenticated connection, never in a join token, and onl
 | `started` | `id`, `task`, `model` | Remember `task` for this prompt. Show the person which model runs it. |
 | `tell` | `task`, `message` (object) | Something the brain wants the person to see while it works: progress, a finding, a question it cannot ask through `ask`. Show it; no reply is expected. |
 | `ask` | `id`, `task`, `question` | The brain wants approval before an action. Reply with `answer` (below). |
+| `query` | `id`, `task`, `repo`, `question` | The brain asks about another repository (slave 0.6.0 and later). Reply with `reply` (below). |
 | `report` | `id`, `task`, `text` | The final answer to prompt `id`. The brain stays open and remembers. |
 | `failed` | `id`, `error` | Prompt `id` did not start (for example: an unusable `model`, no usable model key) or did not finish. No `started` may have come before it. |
 | `closed` | `task`, `text` or `error` | The result of your `close`. |
@@ -65,6 +68,26 @@ Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`. Pro
 - The brain is blocked until it gets an answer. With no answer in 10 minutes, or if the connection drops, the slave takes it as **no** and the brain carries on without the action.
 - Put the question in front of a person if a person is responsible for what the slave does. Answering `yes` automatically to everything turns off the slave's last safety check.
 
+## Answering questions about other repositories
+
+A slave works in one repository. When its brain needs facts from another one, such as the port a service listens on or the shape of an API, it calls its tool `ask_repository` and the slave (0.6.0 and later) sends:
+
+```json
+{"type":"query","id":"p1.q1","task":"t-1","repo":"github/acme/web","question":"Which port does the web service listen on?"}
+```
+
+Answer with the text, or with the reason there is none:
+
+```json
+{"type":"reply","id":"p1.q1","text":"8080, set by PORT in deploy/web.yaml"}
+{"type":"reply","id":"p1.q1","error":"you cannot open github/acme/web"}
+```
+
+- Use the `id` from the `query`; query ids are their own namespace, like ask ids.
+- Find the answer where the person whose prompt the slave works on may look: check that they can open `repo` now, and answer from that repository only. Never answer with secrets. Refusing is fine; the brain goes on without the answer.
+- Questions can chain: the answer may need another slave, whose brain asks again. Do not let two questions wait for each other: while you answer one question, refuse further questions from the work that answers it.
+- The brain waits up to 30 minutes for the reply, and gets no answer if the connection drops. The slave refuses a question about its own repository and asks nothing while it is not joined, so a `query` never arrives late.
+
 ## Steering and closing
 
 ```json
@@ -78,7 +101,7 @@ Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`. Pro
 ## When the connection drops
 
 - Brains keep running on the slave. Their `report`, `failed`, `tell` and `closed` messages are kept (the newest 1000) and sent first when the slave joins again. So a report can arrive on a *new* connection: keep pending prompt ids per slave, not per connection.
-- `ask` messages are not kept. An open question is answered **no** when the connection drops.
+- `ask` and `query` messages are not kept. An open question is answered **no** when the connection drops; an open query gets no answer.
 - Decide what your server does with a prompt whose slave is gone: wait for the slave to come back, or tell the person it failed. If you mark it failed, a late `report` for it may still arrive; ignore it or attach it to the old prompt, but do not treat it as an answer to a newer one.
 
 ## Check your server
@@ -88,6 +111,7 @@ Expect exactly one `report` or `failed` for each prompt `id`. Match on `id`. Pro
 - Two prompts sent at once are answered in the order you sent them.
 - After `close`, the next prompt has a new `task` id and remembers nothing.
 - An `ask` left unanswered for 10 minutes ends as no; one answered `yes` lets the action happen.
+- A prompt that makes the brain ask about another repository gets a `query`; your `reply` text shows up in its `report`.
 - Restart your server while a long prompt runs: after the slave joins again, its `report` arrives.
 - No key appears in your logs, your database, or any page.
 
