@@ -9,4 +9,4 @@ updated: 2026-12-19
 
 ## In flight
 
-- Repository chats ([[2026-12-19-repo-chat]]): `query`/`reply`, `status.repo`; release 0.5.0.
+Nothing.
