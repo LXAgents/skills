@@ -14,7 +14,8 @@ The slave sends one right after it joins, then every 60 seconds:
 ```json
 {"type":"status",
  "load":{"cpus":8,"memory_free":5368709120,"memory_total":17179869184,"disk_free":107374182400,"running":1,"open":1},
- "tasks":[{"task":"t-1","running_seconds":95}]}
+ "tasks":[{"task":"t-1","running_seconds":95}],
+ "repo":"github/acme/api"}
 ```
 
 | Field | Meaning |
@@ -24,13 +25,14 @@ The slave sends one right after it joins, then every 60 seconds:
 | `load.running` | 1 while the slave's brain works on a prompt, else 0. |
 | `load.open` | 1 while the slave has a brain that remembers earlier prompts, 0 before its first prompt and after a `close`. |
 | `tasks` | That brain, if it is open. `running_seconds` is how long its current prompt has run, or `null` when it is idle. Keep reading it as a list: slaves before 0.3.0 can have several. |
+| `repo` | The repository the slave is bound to, or `null` before its first (slave 0.6.0 and later; older slaves leave it out). |
 
 Keep the latest status per slave and replace it on each message; nothing in it is a delta.
 
 ## Using it
 
 - **Available or not.** A slave is available while its connection is open. Status says how busy it is, not whether it is there; a slave with no recent status but an open connection may simply be under heavy load.
-- **Choosing a slave.** Follow-up work goes to the slave that did the earlier work, because only its brain remembers it. From slave 0.4.0 a slave works in one repository (`repo` in `slave-api-work`): keep which repository each slave is bound to, send work for a repository to its slave, and bind a new repository only to a slave that has none. New work goes to a slave with `running` 0 and enough free memory and disk; a busy slave makes it wait. Remember that a prompt you just sent shows up only in the next status.
+- **Choosing a slave.** Follow-up work goes to the slave that did the earlier work, because only its brain remembers it. From slave 0.4.0 a slave works in one repository (`repo` in `slave-api-work`): keep which repository each slave is bound to (from 0.6.0 its status says so in `repo`), send work for a repository to its slave, and bind a new repository only to a slave that has none. New work goes to a slave with `running` 0 and enough free memory and disk; a busy slave makes it wait. Remember that a prompt you just sent shows up only in the next status.
 - **Stuck work.** A brain whose `running_seconds` keeps growing far past what the job needs may be stuck. Look at its console (`slave-api-console`), steer it with a `message`, or `close` it (`slave-api-work`).
 - **Finished work.** A brain that stays idle keeps its memory and your keys. Close it when nobody will continue the work.
 - **Work from before a restart.** `tasks` can show a brain from before your server restarted. Its report still arrives (see `slave-api-work`).
