@@ -1,0 +1,25 @@
+---
+name: Multiple Chats
+description: Task record for skills 0.4.0 - the repo field of a task and one repository per slave.
+tags: [agents/history]
+date: 2026-12-18
+updated: 2026-12-18
+---
+
+# Multiple Chats
+
+Goal: the slave API skills describe slave 0.4.0: a `task` may name the one repository the slave works in, the slave clones it itself and refuses work for another repository. Asked for by the owner.
+
+Order across repositories: `LXAgents/libs` 0.4.0 and `LXAgents/slave` 0.4.0 (the source of truth) first, then this repository.
+
+| # | Task | Branch | PR |
+|---|---|---|---|
+| 1 | The record | `plan/multi-chat` | |
+| 2 | One repository per slave in the skills | `docs/slave-repo` | |
+| 3 | Release 0.4.0 | `release/0.4.0` | |
+
+## Tasks
+
+### Task 1 — plan/multi-chat
+
+- This record, its line in the history index, the open-work item.
