@@ -23,3 +23,8 @@ Order across repositories: `LXAgents/libs` 0.4.0 and `LXAgents/slave` 0.4.0 (the
 ### Task 1 — plan/multi-chat
 
 - This record, its line in the history index, the open-work item.
+
+### Task 2 — docs/slave-repo
+
+- `slave-api-work`: the optional `repo` field of `task`; one repository per slave, cloned by the slave; `failed` for another repository.
+- `slave-api-status`: choose a slave by its repository. `wiki/reference/skills.md` names the field.
