@@ -9,4 +9,4 @@ updated: 2026-12-18
 
 ## In flight
 
-- Multiple chats ([[2026-12-18-multi-chat]]): one repository per slave in the skills; release 0.4.0.
+Nothing.

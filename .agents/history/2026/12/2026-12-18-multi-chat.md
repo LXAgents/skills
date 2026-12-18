@@ -14,9 +14,9 @@ Order across repositories: `LXAgents/libs` 0.4.0 and `LXAgents/slave` 0.4.0 (the
 
 | # | Task | Branch | PR |
 |---|---|---|---|
-| 1 | The record | `plan/multi-chat` | |
-| 2 | One repository per slave in the skills | `docs/slave-repo` | |
-| 3 | Release 0.4.0 | `release/0.4.0` | |
+| 1 | The record | `plan/multi-chat` | #14 |
+| 2 | One repository per slave in the skills | `docs/slave-repo` | #15 |
+| 3 | Release 0.4.0 | `release/0.4.0` | #16 |
 
 ## Tasks
 
@@ -28,3 +28,7 @@ Order across repositories: `LXAgents/libs` 0.4.0 and `LXAgents/slave` 0.4.0 (the
 
 - `slave-api-work`: the optional `repo` field of `task`; one repository per slave, cloned by the slave; `failed` for another repository.
 - `slave-api-status`: choose a slave by its repository. `wiki/reference/skills.md` names the field.
+
+### Task 3 — release/0.4.0
+
+- Version 0.4.0 in `.claude-plugin/plugin.json`, changelog `wiki/logs/0/4/0/CHANGELOG.md`, project status; open-work item removed. The tag `v0.4.0` is made on the merged default branch.
