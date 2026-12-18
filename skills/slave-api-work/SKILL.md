@@ -27,7 +27,7 @@ server                                   slave
 ## Sending a prompt
 
 ```json
-{"type":"task","id":"p1","prompt":"Clone https://github.com/acme/api and make the failing tests pass","model":"<platform>/<model>","keys":{"github":"...","models":{"openrouter":"..."}}}
+{"type":"task","id":"p1","prompt":"Make the failing tests pass","model":"<platform>/<model>","keys":{"github":"...","models":{"openrouter":"..."}},"repo":"github/acme/api"}
 ```
 
 - `id`: your id for this prompt, unique for the connection's lifetime and beyond (reports can arrive after a reconnect). Every answer about this prompt carries it.
@@ -38,6 +38,7 @@ server                                   slave
   - `models`: an object from provider name to key, for remote providers (for example `{"openrouter": "..."}`).
   - `custom`: a list of custom model providers, each `{"name","base_url","format","auth_header","auth_prefix","path","headers","models","api_key"}`.
   - Anything else is ignored. The slave keeps the keys in memory until you close the brain, never on disk, and masks them in everything it prints.
+- `repo`: optional, `github/{owner}/{name}` or `gitlab/{group}/.../{name}` (slave 0.4.0 and later). A slave works in exactly one repository. The first `repo` it gets binds it for good, also after a restart; it clones the repository with the `github` or `gitlab` key of the task when the clone is missing, and tells its brain to work only there. A `task` with another `repo` gets `failed` ("this slave works only in ..."). Without `repo`, a bound slave still works in its repository; an unbound one works as before. Send work for several repositories to several slaves. Older slaves ignore the field.
 
 Send keys only over the authenticated connection, never in a join token, and only the ones the prompt needs: each key you send is usable by that slave's agent until `close`. Because all prompts share one brain, send a slave work for one person or one trust level only, and close it before it works for another.
 

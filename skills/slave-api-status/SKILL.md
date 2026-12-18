@@ -30,7 +30,7 @@ Keep the latest status per slave and replace it on each message; nothing in it i
 ## Using it
 
 - **Available or not.** A slave is available while its connection is open. Status says how busy it is, not whether it is there; a slave with no recent status but an open connection may simply be under heavy load.
-- **Choosing a slave.** Follow-up work goes to the slave that did the earlier work, because only its brain remembers it. New work goes to a slave with `running` 0 and enough free memory and disk; a busy slave makes it wait. Remember that a prompt you just sent shows up only in the next status.
+- **Choosing a slave.** Follow-up work goes to the slave that did the earlier work, because only its brain remembers it. From slave 0.4.0 a slave works in one repository (`repo` in `slave-api-work`): keep which repository each slave is bound to, send work for a repository to its slave, and bind a new repository only to a slave that has none. New work goes to a slave with `running` 0 and enough free memory and disk; a busy slave makes it wait. Remember that a prompt you just sent shows up only in the next status.
 - **Stuck work.** A brain whose `running_seconds` keeps growing far past what the job needs may be stuck. Look at its console (`slave-api-console`), steer it with a `message`, or `close` it (`slave-api-work`).
 - **Finished work.** A brain that stays idle keeps its memory and your keys. Close it when nobody will continue the work.
 - **Work from before a restart.** `tasks` can show a brain from before your server restarted. Its report still arrives (see `slave-api-work`).
